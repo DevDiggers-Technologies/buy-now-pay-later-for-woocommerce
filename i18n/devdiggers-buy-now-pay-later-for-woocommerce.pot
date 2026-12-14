@@ -6,7 +6,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/devdiggers-buy-now-pay-later-for-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-11-24 18:08:17+00:00\n"
+"POT-Creation-Date: 2026-12-14 12:47:12+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,11 +37,11 @@ msgstr ""
 msgid "DevDiggers Buy Now Pay Later for WooCommerce"
 msgstr ""
 
-#: functions.php:139 includes/admin-dashboard.php:74
+#: functions.php:139 includes/admin-dashboard.php:83
 msgid "Dashboard"
 msgstr ""
 
-#: functions.php:140 includes/admin-dashboard.php:99
+#: functions.php:140 includes/admin-dashboard.php:108
 msgid "Configuration"
 msgstr ""
 
@@ -61,7 +61,7 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: functions.php:160 includes/admin-dashboard.php:537
+#: functions.php:160 includes/admin-dashboard.php:748
 #: templates/admin/dashboard/dashboard-template.php:329
 msgid "Review"
 msgstr ""
@@ -486,8 +486,8 @@ msgstr ""
 msgid "Manage installments"
 msgstr ""
 
-#: includes/admin/setup-wizard.php:45 includes/admin-dashboard.php:61
-#: includes/admin-dashboard.php:65 includes/admin-dashboard.php:66
+#: includes/admin/setup-wizard.php:45 includes/admin-dashboard.php:64
+#: includes/admin-dashboard.php:68 includes/admin-dashboard.php:69
 #: includes/file-handler.php:85 includes/postpaid.php:68
 msgid "Pay Later"
 msgstr ""
@@ -514,7 +514,7 @@ msgstr ""
 msgid "Set the credit limit and how customers are approved."
 msgstr ""
 
-#: includes/admin/setup-wizard.php:61 includes/admin-dashboard.php:89
+#: includes/admin/setup-wizard.php:61 includes/admin-dashboard.php:98
 #: templates/front/myaccount/postpaid-template.php:528
 msgid "Plans"
 msgstr ""
@@ -662,77 +662,141 @@ msgstr ""
 msgid "Choose at least one plan, so customers have a way to pay."
 msgstr ""
 
-#: includes/admin-dashboard.php:79
+#: includes/admin-dashboard.php:76
+msgid "Search customers, installments, transactions and settings"
+msgstr ""
+
+#: includes/admin-dashboard.php:88 includes/admin-dashboard.php:182
+#: includes/admin-dashboard.php:195
 msgid "Customers"
 msgstr ""
 
-#: includes/admin-dashboard.php:84 includes/admin-dashboard.php:250
+#: includes/admin-dashboard.php:93 includes/admin-dashboard.php:208
+#: includes/admin-dashboard.php:221 includes/admin-dashboard.php:356
+#: includes/admin-dashboard.php:461
 msgid "Installments"
 msgstr ""
 
-#: includes/admin-dashboard.php:94 includes/admin-dashboard.php:365
+#: includes/admin-dashboard.php:103 includes/admin-dashboard.php:360
+#: includes/admin-dashboard.php:576
 #: templates/admin/customers/customers-list-template.php:332
 msgid "Transactions"
 msgstr ""
 
-#: includes/admin-dashboard.php:103
+#: includes/admin-dashboard.php:112
 msgid "General"
 msgstr ""
 
-#: includes/admin-dashboard.php:108
+#: includes/admin-dashboard.php:117
 msgid "Credit & Approval"
 msgstr ""
 
-#: includes/admin-dashboard.php:113
+#: includes/admin-dashboard.php:122
 msgid "Repayments"
 msgstr ""
 
-#: includes/admin-dashboard.php:118
+#: includes/admin-dashboard.php:127
 msgid "Reminders & Fees"
 msgstr ""
 
-#: includes/admin-dashboard.php:123
+#: includes/admin-dashboard.php:132
 msgid "Messaging"
 msgstr ""
 
-#: includes/admin-dashboard.php:128
+#: includes/admin-dashboard.php:137
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin-dashboard.php:133
+#: includes/admin-dashboard.php:142
 msgid "Emails"
 msgstr ""
 
 #: includes/admin-dashboard.php:170
+msgid "Screens"
+msgstr ""
+
+#: includes/admin-dashboard.php:174
+msgid "Applications pending review"
+msgstr ""
+
+#: includes/admin-dashboard.php:183
+msgid "approve reject verification requests credit applications"
+msgstr ""
+
+#: includes/admin-dashboard.php:187
+msgid "Overdue customers"
+msgstr ""
+
+#: includes/admin-dashboard.php:196
+msgid "late unpaid dues debtors collections"
+msgstr ""
+
+#: includes/admin-dashboard.php:200
+msgid "Overdue installments"
+msgstr ""
+
+#: includes/admin-dashboard.php:209
+msgid "late missed payments unpaid collections"
+msgstr ""
+
+#: includes/admin-dashboard.php:213
+msgid "Installments due soon"
+msgstr ""
+
+#: includes/admin-dashboard.php:222
+msgid "upcoming payments this week reminders"
+msgstr ""
+
+#: includes/admin-dashboard.php:290
+#. translators: %s: amount owed.
+msgid "%s due"
+msgstr ""
+
+#: includes/admin-dashboard.php:313
+#. translators: %1$s: order number, %2$d: payment number, %3$d: number of
+#. payments.
+msgid "Order #%1$s, payment %2$d of %3$d"
+msgstr ""
+
+#: includes/admin-dashboard.php:338
+#. translators: %d: transaction ID.
+msgid "Transaction #%d"
+msgstr ""
+
+#: includes/admin-dashboard.php:352
+msgid "Pay Later customers"
+msgstr ""
+
+#: includes/admin-dashboard.php:381
 msgid "Customers Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:181
+#: includes/admin-dashboard.php:392
 msgid "Installments Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:192
+#: includes/admin-dashboard.php:403
 msgid "Transactions Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:219
+#: includes/admin-dashboard.php:430
 #: templates/admin/customers/customers-list-template.php:75
 msgid "Pay Later Customers"
 msgstr ""
 
-#: includes/admin-dashboard.php:232
+#: includes/admin-dashboard.php:443
 msgid "Search Customers"
 msgstr ""
 
-#: includes/admin-dashboard.php:266
+#: includes/admin-dashboard.php:477
 msgid "Search by order"
 msgstr ""
 
-#: includes/admin-dashboard.php:284
+#: includes/admin-dashboard.php:495
 msgid "Build the payment plans your customers ask for"
 msgstr ""
 
-#: includes/admin-dashboard.php:285
+#: includes/admin-dashboard.php:496
 msgid ""
 "Create your own plans with their own schedules, terms, fees and order "
 "limits, and offer exactly the terms that fit your store and your margins. "
@@ -740,41 +804,41 @@ msgid ""
 "General."
 msgstr ""
 
-#: includes/admin-dashboard.php:287
+#: includes/admin-dashboard.php:498
 msgid "Unlimited plans: 3, 6 or 12 monthly payments, weekly or custom schedules"
 msgstr ""
 
-#: includes/admin-dashboard.php:288
+#: includes/admin-dashboard.php:499
 msgid "Your own payment terms: Net 15, Net 45, Net 60 or any number of days"
 msgstr ""
 
-#: includes/admin-dashboard.php:289
+#: includes/admin-dashboard.php:500
 msgid "Plan fees, fixed or a percentage, shown before the customer chooses"
 msgstr ""
 
-#: includes/admin-dashboard.php:290
+#: includes/admin-dashboard.php:501
 msgid "Minimum and maximum order amount per plan"
 msgstr ""
 
-#: includes/admin-dashboard.php:291
+#: includes/admin-dashboard.php:502
 msgid ""
 "Rename plans, switch them on and off, and choose which one the product page "
 "advertises"
 msgstr ""
 
-#: includes/admin-dashboard.php:307
+#: includes/admin-dashboard.php:518
 msgid "Adjust Pay Later balance"
 msgstr ""
 
-#: includes/admin-dashboard.php:310
+#: includes/admin-dashboard.php:521
 msgid "Reduce dues (credit the customer)"
 msgstr ""
 
-#: includes/admin-dashboard.php:311
+#: includes/admin-dashboard.php:522
 msgid "Increase dues (debit the customer)"
 msgstr ""
 
-#: includes/admin-dashboard.php:314 includes/common/common-functions.php:493
+#: includes/admin-dashboard.php:525 includes/common/common-functions.php:493
 #: templates/admin/installments/installments-list-template.php:160
 #: templates/admin/transactions/transaction-view-template.php:42
 #: templates/admin/transactions/transactions-list-template.php:143
@@ -783,138 +847,138 @@ msgstr ""
 msgid "Amount"
 msgstr ""
 
-#: includes/admin-dashboard.php:318
+#: includes/admin-dashboard.php:529
 msgid "Note (shown to the customer)"
 msgstr ""
 
-#: includes/admin-dashboard.php:322
+#: includes/admin-dashboard.php:533
 msgid "Due in (days)"
 msgstr ""
 
-#: includes/admin-dashboard.php:324
+#: includes/admin-dashboard.php:535
 msgid "Only for added dues. 0 means no due date."
 msgstr ""
 
-#: includes/admin-dashboard.php:327
+#: includes/admin-dashboard.php:538
 msgid "Email the customer"
 msgstr ""
 
-#: includes/admin-dashboard.php:330
+#: includes/admin-dashboard.php:541
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin-dashboard.php:331
+#: includes/admin-dashboard.php:542
 msgid "Save adjustment"
 msgstr ""
 
-#: includes/admin-dashboard.php:355
+#: includes/admin-dashboard.php:566
 msgid "Invalid transaction ID."
 msgstr ""
 
-#: includes/admin-dashboard.php:373
+#: includes/admin-dashboard.php:584
 msgid "Search Transactions"
 msgstr ""
 
-#: includes/admin-dashboard.php:396
+#: includes/admin-dashboard.php:607
 #. translators: %1$d: number of customers, %2$s: status.
 msgid "%1$d customer moved to %2$s."
 msgid_plural "%1$d customers moved to %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:399
+#: includes/admin-dashboard.php:610
 msgid "That item could not be found."
 msgstr ""
 
-#: includes/admin-dashboard.php:402
+#: includes/admin-dashboard.php:613
 msgid "Nothing was updated."
 msgstr ""
 
-#: includes/admin-dashboard.php:406
+#: includes/admin-dashboard.php:617
 #. translators: %d: number of installments.
 msgid "%d payment recorded."
 msgid_plural "%d payments recorded."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:409
+#: includes/admin-dashboard.php:620
 msgid "Invalid nonce. Security check failed!"
 msgstr ""
 
-#: includes/admin-dashboard.php:437
+#: includes/admin-dashboard.php:648
 msgid "Let customers pay what suits them, and earn on credit"
 msgstr ""
 
-#: includes/admin-dashboard.php:438
+#: includes/admin-dashboard.php:649
 msgid ""
 "Customers already pay installment by installment. Pro adds flexible "
 "repayments and interest, so slower payers cover the cost of the credit you "
 "give."
 msgstr ""
 
-#: includes/admin-dashboard.php:440
+#: includes/admin-dashboard.php:651
 msgid "Partial payments: customers pay any amount toward their dues"
 msgstr ""
 
-#: includes/admin-dashboard.php:441
+#: includes/admin-dashboard.php:652
 msgid "Minimum repayment amount you control"
 msgstr ""
 
-#: includes/admin-dashboard.php:442
+#: includes/admin-dashboard.php:653
 msgid "Interest on repayments, fixed or a percentage, shown before they pay"
 msgstr ""
 
-#: includes/admin-dashboard.php:460
+#: includes/admin-dashboard.php:671
 msgid "Make the customer area look like your store"
 msgstr ""
 
-#: includes/admin-dashboard.php:461
+#: includes/admin-dashboard.php:672
 msgid ""
 "The My Account section ships with a clean default design. Pro lets you "
 "match it to your brand without touching code."
 msgstr ""
 
-#: includes/admin-dashboard.php:463
+#: includes/admin-dashboard.php:674
 msgid "Credit card style balance or balance panel"
 msgstr ""
 
-#: includes/admin-dashboard.php:464
+#: includes/admin-dashboard.php:675
 msgid "Segmented, underline or pill tabs, sharp, soft or round corners"
 msgstr ""
 
-#: includes/admin-dashboard.php:465
+#: includes/admin-dashboard.php:676
 msgid "Eleven brand colors and your own tab labels"
 msgstr ""
 
-#: includes/admin-dashboard.php:466
+#: includes/admin-dashboard.php:677
 msgid "Toggle icons, the credit usage bar and upcoming payments"
 msgstr ""
 
-#: includes/admin-dashboard.php:481
+#: includes/admin-dashboard.php:692
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin-dashboard.php:516
+#: includes/admin-dashboard.php:727
 msgid "Please enter"
 msgstr ""
 
-#: includes/admin-dashboard.php:517
+#: includes/admin-dashboard.php:728
 msgid "or more characters"
 msgstr ""
 
-#: includes/admin-dashboard.php:518
+#: includes/admin-dashboard.php:729
 msgid "No results found"
 msgstr ""
 
-#: includes/admin-dashboard.php:519
+#: includes/admin-dashboard.php:730
 msgid "Enter an amount greater than zero."
 msgstr ""
 
-#: includes/admin-dashboard.php:520
+#: includes/admin-dashboard.php:731
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/admin-dashboard.php:540
+#: includes/admin-dashboard.php:751
 #. translators: %s: star rating link.
 msgid ""
 "If DevDiggers Buy Now Pay Later for WooCommerce is working well for you, "
