@@ -11,7 +11,10 @@ namespace DDWCPostPaid\Includes;
 use DevDiggers\Framework\Includes\DDFW_Plugin_Dashboard;
 use DevDiggers\Framework\Includes\DDFW_Assets;
 use DevDiggers\Framework\Includes\DDFW_SVG;
+use DevDiggers\Framework\Includes\DDFW_Search;
+use DDWCPostPaid\Helper\Installments\DDWCPP_Installments_Helper;
 use DDWCPostPaid\Helper\Transactions\DDWCPP_Transactions_Helper;
+use DDWCPostPaid\Helper\Users\DDWCPP_Users_Helper;
 use DDWCPostPaid\Templates\Admin;
 
 defined( 'ABSPATH' ) || exit();
@@ -69,6 +72,12 @@ if ( ! class_exists( 'DDWCPP_Admin_Dashboard' ) ) {
 				'capability'              => apply_filters( 'ddwcpp_modify_menu_capability', 'manage_woocommerce' ),
 				'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-buy-now-pay-later/',
 				'screen_options_callback' => [ $this, 'add_screen_options' ],
+				'search'                  => [
+					'placeholder' => esc_html__( 'Search customers, installments, transactions and settings', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'index'       => [ $this, 'ddwcpp_search_index' ],
+					'callback'    => [ $this, 'ddwcpp_search_find' ],
+					'sources'     => [ 'orders' ],
+				],
 				'menus'                   => [
 					'dashboard'     => [
 						'label'    => esc_html__( 'Dashboard', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
@@ -150,6 +159,208 @@ if ( ! class_exists( 'DDWCPP_Admin_Dashboard' ) ) {
 		protected function ddwcpp_get_current_menu() {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin routing parameter.
 			return ! empty( $_GET['menu'] ) ? sanitize_key( wp_unslash( $_GET['menu'] ) ) : 'dashboard';
+		}
+
+		/**
+		 * What the header search matches in the browser: the list views people ask for by name. Menus, tabs and settings come from the framework.
+		 *
+		 * @return array Items for the framework search.
+		 */
+		public function ddwcpp_search_index() {
+			$screens = __( 'Screens', 'devdiggers-buy-now-pay-later-for-woocommerce' );
+
+			return [
+				[
+					'title'    => __( 'Applications pending review', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'url'      => ddwcpp_get_dashboard_url(
+						[
+							'menu'   => 'customers',
+							'status' => 'pending',
+						]
+					),
+					'group'    => $screens,
+					'meta'     => __( 'Customers', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'keywords' => __( 'approve reject verification requests credit applications', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+				[
+					'title'    => __( 'Overdue customers', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'url'      => ddwcpp_get_dashboard_url(
+						[
+							'menu'   => 'customers',
+							'status' => 'overdue',
+						]
+					),
+					'group'    => $screens,
+					'meta'     => __( 'Customers', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'keywords' => __( 'late unpaid dues debtors collections', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+				[
+					'title'    => __( 'Overdue installments', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'url'      => ddwcpp_get_dashboard_url(
+						[
+							'menu' => 'installments',
+							'view' => 'overdue',
+						]
+					),
+					'group'    => $screens,
+					'meta'     => __( 'Installments', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'keywords' => __( 'late missed payments unpaid collections', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+				[
+					'title'    => __( 'Installments due soon', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'url'      => ddwcpp_get_dashboard_url(
+						[
+							'menu' => 'installments',
+							'view' => 'due_soon',
+						]
+					),
+					'group'    => $screens,
+					'meta'     => __( 'Installments', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'keywords' => __( 'upcoming payments this week reminders', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+			];
+		}
+
+		/**
+		 * Live header search results: Pay Later customers by name, email or ID; installments by order or
+		 * installment ID; transactions by ID, order ID or note.
+		 *
+		 * @param string $term What was typed.
+		 * @return array Groups for the framework search.
+		 */
+		public function ddwcpp_search_find( $term ) {
+			if ( ! current_user_can( $this->dashboard->args['capability'] ) ) {
+				return [];
+			}
+
+			$number = ctype_digit( ltrim( $term, '#' ) ) ? absint( ltrim( $term, '#' ) ) : 0;
+			$date   = function ( $value ) {
+				return $value ? date_i18n( wc_date_format(), strtotime( $value ) ) : '';
+			};
+			$amount = function ( $value ) {
+				return html_entity_decode( wp_strip_all_tags( wc_price( $value ) ), ENT_QUOTES, 'UTF-8' );
+			};
+			$name   = function ( $user_id ) {
+				$user = get_userdata( $user_id );
+
+				return $user ? $user->display_name : '';
+			};
+
+			// Customers.
+			$users_helper = new DDWCPP_Users_Helper( $this->ddwcpp_configuration );
+			$customers    = [];
+			$query        = new \WP_User_Query(
+				[
+					'search'         => '*' . ( $number ? $number : $term ) . '*',
+					'search_columns' => [ 'ID', 'user_login', 'user_email', 'user_nicename', 'display_name' ],
+					'number'         => DDFW_Search::LIMIT,
+					'orderby'        => 'user_registered',
+					'order'          => 'DESC',
+					'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Pay Later customers are the users with Pay Later meta, as in the customers list.
+						'relation' => 'OR',
+						[
+							'key'     => '_ddwcpp_verification_status',
+							'compare' => 'EXISTS',
+						],
+						[
+							'key'     => '_ddwcpp_postpaid_allotted',
+							'compare' => 'EXISTS',
+						],
+					],
+				]
+			);
+
+			foreach ( $query->get_results() as $user ) {
+				$account = $users_helper->ddwcpp_get_account( $user->ID );
+
+				$customers[] = [
+					'title' => $user->display_name,
+					'url'   => ddwcpp_get_dashboard_url(
+						[
+							'menu'   => 'customers',
+							'status' => 'all',
+							's'      => rawurlencode( $user->user_email ),
+						]
+					),
+					/* translators: %s: amount owed. */
+					'meta'  => implode( ' · ', [ $user->user_email, ddwcpp_get_translation( $account['overdue'] ? 'overdue' : $account['status'] ), sprintf( __( '%s due', 'devdiggers-buy-now-pay-later-for-woocommerce' ), $amount( $account['dues'] ) ) ] ),
+				];
+			}
+
+			// Installments, by order or installment ID, as the installments list searches.
+			$installments = [];
+
+			if ( $number ) {
+				$rows = ( new DDWCPP_Installments_Helper() )->ddwcpp_get_installments(
+					[
+						'search'   => $number,
+						'per_page' => DDFW_Search::LIMIT,
+						'orderby'  => 'id',
+						'order'    => 'DESC',
+					]
+				);
+
+				foreach ( $rows as $row ) {
+					$order  = $row['order_id'] ? wc_get_order( $row['order_id'] ) : null;
+					$status = 'pending' === $row['status'] && $row['due_date'] && $row['due_date'] < current_time( 'mysql' ) ? 'overdue' : $row['status'];
+
+					$installments[] = [
+						/* translators: %1$s: order number, %2$d: payment number, %3$d: number of payments. */
+						'title' => $row['order_id'] ? sprintf( __( 'Order #%1$s, payment %2$d of %3$d', 'devdiggers-buy-now-pay-later-for-woocommerce' ), $order ? $order->get_order_number() : $row['order_id'], $row['sequence'], $row['total_count'] ) : $row['plan_title'],
+						'url'   => ddwcpp_get_dashboard_url(
+							[
+								'menu' => 'installments',
+								'view' => 'all',
+								's'    => $row['order_id'] ? $row['order_id'] : $row['id'],
+							]
+						),
+						'meta'  => implode( ' · ', array_filter( [ $name( $row['user_id'] ), $amount( $row['amount'] ), ddwcpp_get_translation( $status ), $date( 'paid' === $row['status'] ? $row['paid_date'] : $row['due_date'] ) ] ) ),
+					];
+				}
+			}
+
+			// Transactions, by ID, order ID or note, as the transactions list searches.
+			$transactions = [];
+			$rows         = ( new DDWCPP_Transactions_Helper() )->ddwcpp_get_transactions(
+				[
+					'search'   => $number ? $number : $term,
+					'per_page' => DDFW_Search::LIMIT,
+				]
+			);
+
+			foreach ( $rows as $row ) {
+				$transactions[] = [
+					/* translators: %d: transaction ID. */
+					'title' => sprintf( __( 'Transaction #%d', 'devdiggers-buy-now-pay-later-for-woocommerce' ), $row['id'] ),
+					'url'   => ddwcpp_get_dashboard_url(
+						[
+							'menu'           => 'transactions',
+							'action'         => 'view',
+							'transaction_id' => $row['id'],
+						]
+					),
+					'meta'  => implode( ' · ', array_filter( [ $name( $row['user_id'] ), ddwcpp_get_translation( $row['reference'] ? $row['reference'] : $row['type'] ), ( 'credit' === $row['type'] ? '+' : '-' ) . $amount( $row['amount'] ), $date( $row['date'] ) ] ) ),
+				];
+			}
+
+			return [
+				[
+					'label' => __( 'Pay Later customers', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'items' => $customers,
+				],
+				[
+					'label' => __( 'Installments', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'items' => $installments,
+				],
+				[
+					'label' => __( 'Transactions', 'devdiggers-buy-now-pay-later-for-woocommerce' ),
+					'items' => $transactions,
+				],
+			];
 		}
 
 		/**

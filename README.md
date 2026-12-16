@@ -12,6 +12,8 @@ Run your own buy now, pay later program in WooCommerce. Approved customers get a
 
 The WordPress.org listing text lives in `readme.txt`.
 
+[Watch the plugin video on YouTube](https://www.youtube.com/watch?v=4W34XEf7v4E)
+
 ## What it does
 
 The store gives the credit, so there is no lender, API key or per order fee. A customer applies in My Account, the store approves them, and from then on they can buy on a plan up to their limit. The plugin schedules the installments, emails a reminder before each due date and an overdue notice after a miss, and puts every repayment back onto the customer's credit.
