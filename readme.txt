@@ -9,7 +9,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.0
 WC tested up to: 11.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -269,6 +269,9 @@ The build configuration is in `webpack.config.js` and `babel.config.js`. Two thi
 
 == Changelog ==
 
+= 1.1.1 - 2026-12-17 =
+* Fixed: With a DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
+
 = 1.1.0 - 2026-11-24 =
 * New: AI assistants (MCP). Ask Claude, ChatGPT, Cursor, VS Code or any MCP client how much you are owed, what is overdue or due this week, and about a customer's Pay Later orders, installments and history. An optional tool marks an installment paid, exactly like Mark paid on the Installments screen; it stays off until you allow changes.
 * New: DevDiggers Plugins > AI & MCP page. Connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress, with nothing to copy. Switch each plugin and each write tool on or off, test tools in the Try panel and review every call in the activity log.
@@ -287,6 +290,9 @@ The build configuration is in `webpack.config.js` and `babel.config.js`. Two thi
 * New: Customers, Installments, Plans and Transactions screens, a setup wizard, HPOS support and nine editable customer and store emails.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Fixes a fatal error on sites that also run a DevDiggers Pro plugin. Recommended update.
 
 = 1.1.0 =
 Adds AI assistant (MCP) support through the new DevDiggers AI & MCP page.
