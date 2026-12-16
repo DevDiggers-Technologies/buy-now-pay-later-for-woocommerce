@@ -23,6 +23,8 @@ Buy Now Pay Later for WooCommerce is a free **[WooCommerce buy now pay later plu
 
 The credit is yours. There is no third party lender, no API key, no account to sign up for and no cut taken from your orders. Everything runs inside WooCommerce on your own server.
 
+https://www.youtube.com/watch?v=4W34XEf7v4E
+
 = Quick links =
 
 * [Free Demo](https://demo.devdiggers.com/buy-now-pay-later-for-woocommerce/)
@@ -270,7 +272,8 @@ The build configuration is in `webpack.config.js` and `babel.config.js`. Two thi
 = 1.1.0 - 2026-11-24 =
 * New: AI assistants (MCP). Ask Claude, ChatGPT, Cursor, VS Code or any MCP client how much you are owed, what is overdue or due this week, and about a customer's Pay Later orders, installments and history. An optional tool marks an installment paid, exactly like Mark paid on the Installments screen; it stays off until you allow changes.
 * New: DevDiggers Plugins > AI & MCP page. Connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress, with nothing to copy. Switch each plugin and each write tool on or off, test tools in the Try panel and review every call in the activity log.
-* Improved: Updated the bundled DevDiggers framework to 1.3.0. The title bar with the Save button now stays visible on desktop while you scroll an edit screen, and admin charts and pickers no longer break when another theme or plugin replaces the shared select2 script.
+* New: A Search button in the plugin header (or press Ctrl/Cmd + K) that finds customers, installments, transactions and settings from any plugin screen.
+* Improved: Updated the bundled DevDiggers framework to 1.3.1. The title bar with the Save button now stays visible on desktop while you scroll an edit screen, and admin charts and pickers no longer break when another theme or plugin replaces the shared select2 script.
 
 = 1.0.0 - 2026-10-21 =
 * New: Pay Later payment method for the classic checkout and the Checkout block, with a plan choice and the customer's available credit.
