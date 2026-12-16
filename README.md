@@ -3,7 +3,7 @@
 Run your own buy now, pay later program in WooCommerce. Approved customers get a credit limit, choose Pay in 4 or Pay in 30 days at checkout, and pay each installment later from My Account with any payment method the store accepts.
 
 - **Author:** [DevDiggers](https://devdiggers.com/)
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **License:** GPLv3 or later
 - **Requires:** WordPress 6.9+, WooCommerce 9.0+, PHP 7.4+
 - **Compatible with:** HPOS, WooCommerce Cart and Checkout blocks
@@ -82,6 +82,10 @@ Useful hooks:
 - [Support forum](https://wordpress.org/support/plugin/devdiggers-buy-now-pay-later-for-woocommerce/)
 
 ## Changelog
+
+### 1.1.1
+
+- Fixed: With a DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
 
 ### 1.1.0 (2026-11-24)
 
