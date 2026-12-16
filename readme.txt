@@ -228,7 +228,7 @@ Applications, balances, installments and transactions are stored in your WordPre
 **1. Gravatar (avatar images)**
 
 * What it is: Gravatar (gravatar.com), the avatar service operated by Automattic. Images are loaded from secure.gravatar.com through WordPress core's `get_avatar()` and `get_avatar_url()` functions.
-* What it is used for: Showing the logged in administrator's avatar in the welcome header of the plugin dashboard, and customers' avatars on the dashboard, Customers, Installments and Transactions screens.
+* What it is used for: Showing customers' avatars on the dashboard, Customers, Installments and Transactions screens.
 * When data is sent: When those admin screens are viewed and avatars are enabled under **Settings > Discussion**. Turning avatars off there stops the requests.
 * What data is sent: A hash of each shown user's email address inside the image URL, plus the usual request data of the administrator's browser such as IP address and user agent. Nothing is sent from the storefront.
 * Terms of Service: https://automattic.com/terms/
